@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>第八课 北宋的政治 - 思维导图游戏</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold-light: #D4A84B;
+  --gold: #B8860B;
+  --gold-dark: #8B6914;
+  --brown-bg: #4A2810;
+  --brown-dark: #2E1505;
+  --stroke: #3E1F00;
+  --white: #FFFEF9;
+  --green: #4CAF50;
+  --red: #E53935;
+  --card-bg: #FFF8E7;
+  --shadow-gold: 0 4px 0 #6B4F12, 0 6px 15px rgba(0,0,0,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans SC', 'ZCOOL KuaiLe', sans-serif;
+  background: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+.screen.active { display: flex; flex-direction: column; }
+
+/* ============ START SCREEN ============ */
+#start-screen {
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 30%, #FFF8E7 0%, #FFFEF9 60%, #F5EDE0 100%);
+  padding: 2vh 4vw;
+  gap: 2vh;
+}
+
+.title-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1vh;
+}
+
+.axe-container {
+  position: relative;
+  animation: axeSwing 3s ease-in-out infinite;
+  transform-origin: bottom center;
+  margin-bottom: -5px;
+  z-index: 2;
+}
+
+@keyframes axeSwing {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.axe-svg { width: min(18vw, 160px); height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+
+.title-bg {
+  position: relative;
+  background: var(--brown-bg);
+  border: 6px solid var(--brown-dark);
+  border-radius: 20px;
+  padding: 2vh 4vw;
+  box-shadow:
+    0 8px 0 #2E1505,
+    0 12px 30px rgba(0,0,0,0.35),
+    inset 0 2px 0 rgba(255,255,255,0.08);
+  z-index: 1;
+}
+
+.title-bg::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: 20px; right: 20px;
+  height: 6px;
+  background: var(--gold-light);
+  border-radius: 3px;
+}
+
+.title-text {
+  font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', cursive;
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  font-weight: 900;
+  background: linear-gradient(180deg, #F0D060 0%, #D4A84B 25%, #B8860B 50%, #8B6914 75%, #6B4F12 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(3px 4px 2px rgba(0,0,0,0.5));
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-align: center;
+  position: relative;
+}
+
+.title-sub {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.2rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: #D4A84B;
+  text-align: center;
+  margin-top: 0.5vh;
+  letter-spacing: 0.12em;
+  filter: drop-shadow(2px 2px 1px rgba(0,0,0,0.5));
+}
+
+.bone-deco-left, .bone-deco-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(30px, 4vw, 60px);
+  height: auto;
+  animation: boneFloat 2s ease-in-out infinite;
+}
+.bone-deco-left { left: -45px; animation-delay: 0s; }
+.bone-deco-right { right: -45px; animation-delay: 1s; }
+
+@keyframes boneFloat {
+  0%, 100% { transform: translateY(-50%) rotate(-5deg); }
+  50% { transform: translateY(-55%) rotate(5deg); }
+}
+
+.particles {
+  position: absolute;
+  inset: -20px -30px -20px -30px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  animation: particleFloat 3s ease-in-out infinite;
+}
+.particle:nth-child(2n) { width: 4px; height: 4px; animation-duration: 4s; background: #E8C860; }
+.particle:nth-child(3n) { width: 8px; height: 8px; animation-duration: 2.5s; background: var(--gold); }
+.particle:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+.particle:nth-child(2) { top: 20%; right: 8%; animation-delay: 0.5s; }
+.particle:nth-child(3) { top: 60%; left: 3%; animation-delay: 1s; }
+.particle:nth-child(4) { top: 75%; right: 5%; animation-delay: 1.5s; }
+.particle:nth-child(5) { top: 40%; left: 90%; animation-delay: 0.3s; }
+.particle:nth-child(6) { top: 15%; left: 88%; animation-delay: 0.8s; }
+.particle:nth-child(7) { top: 85%; left: 50%; animation-delay: 2s; }
+.particle:nth-child(8) { top: 5%; left: 50%; animation-delay: 1.2s; }
+
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+  50% { transform: translateY(-15px) scale(1.4); opacity: 1; }
+}
+
+.timer-select {
+  display: flex;
+  gap: 3vw;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.timer-label {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  color: #5C3A18;
+  font-weight: 700;
+}
+
+.timer-btn {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  padding: 1.2vh 2.5vw;
+  border: 5px solid var(--stroke);
+  border-radius: 16px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #F5E0B0 0%, #E0C888 40%, #C8A45C 100%);
+  color: #3E1F00;
+  box-shadow: var(--shadow-gold);
+  transition: all 0.15s ease;
+  position: relative;
+  letter-spacing: 0.06em;
+}
+.timer-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #6B4F12, 0 3px 8px rgba(0,0,0,0.3); }
+.timer-btn.selected {
+  background: linear-gradient(180deg, #D4A84B 0%, #B8860B 40%, #7A5A10 100%);
+  color: #FFF8E7;
+  border-color: #2E1505;
+  box-shadow: 0 0 0 5px rgba(212, 168, 75, 0.4), 0 4px 0 #4A2810;
+  transform: scale(1.06);
+  animation: pulseSelected 2s ease-in-out infinite;
+}
+
+@keyframes pulseSelected {
+  0%, 100% { box-shadow: 0 0 0 5px rgba(212, 168, 75, 0.4), 0 4px 0 #4A2810; }
+  50% { box-shadow: 0 0 0 12px rgba(212, 168, 75, 0.15), 0 4px 0 #4A2810; }
+}
+
+.start-btn {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 900;
+  padding: 2vh 6vw;
+  border: 6px solid var(--stroke);
+  border-radius: 22px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #F5D060 0%, #E0B840 30%, #C89820 60%, #A07010 100%);
+  color: #3E1F00;
+  box-shadow: 0 8px 0 #6B4F12, 0 10px 25px rgba(0,0,0,0.35);
+  transition: all 0.12s ease;
+  position: relative;
+  letter-spacing: 0.1em;
+  animation: startPulse 2.5s ease-in-out infinite;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.3);
+}
+.start-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 0 #6B4F12, 0 14px 30px rgba(0,0,0,0.4); }
+.start-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #6B4F12, 0 5px 12px rgba(0,0,0,0.3); }
+
+@keyframes startPulse {
+  0%, 100% { box-shadow: 0 8px 0 #6B4F12, 0 10px 25px rgba(0,0,0,0.35); }
+  50% { box-shadow: 0 8px 0 #6B4F12, 0 10px 35px rgba(200, 160, 40, 0.5); }
+}
+
+.start-btn::after {
+  content: '';
+  position: absolute;
+  top: 4px; left: 10%; right: 10%; height: 35%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, transparent 100%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hint-text {
+  font-size: clamp(0.85rem, 1.6vw, 1.1rem);
+  color: #8B7355;
+  text-align: center;
+  margin-top: 1vh;
+}
+
+/* ============ GAME SCREEN ============ */
+#game-screen {
+  background: var(--white);
+  min-height: 100vh;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2vh 3vw;
+  background: linear-gradient(180deg, #F5E0B0 0%, #E0C888 100%);
+  border-bottom: 5px solid var(--stroke);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  flex-wrap: wrap;
+  gap: 1vw;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.game-title-mini {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: #3E1F00;
+}
+
+.timer-display {
+  display: flex;
+  align-items: center;
+  gap: 1.5vw;
+}
+
+.timer-bar-outer {
+  width: clamp(180px, 25vw, 350px);
+  height: clamp(16px, 3vh, 24px);
+  background: #F5EDE0;
+  border: 3px solid var(--stroke);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.timer-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #F5D060, #D4A84B, #B8860B);
+  border-radius: 8px;
+  transition: width 1s linear;
+  position: relative;
+}
+.timer-bar-inner.warning {
+  background: linear-gradient(90deg, #FF6B35, #E53935, #C62828);
+  animation: barPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes barPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.timer-text {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  font-weight: 900;
+  color: #3E1F00;
+  min-width: 5ch;
+  text-align: center;
+}
+.timer-text.warning {
+  color: #E53935;
+  animation: textPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.progress-info {
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
+  font-weight: 700;
+  color: #5C3A18;
+  white-space: nowrap;
+}
+
+.finish-btn {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 900;
+  padding: 0.8vh 2.5vw;
+  border: 4px solid var(--stroke);
+  border-radius: 14px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #F5D060 0%, #C89820 100%);
+  color: #3E1F00;
+  box-shadow: 0 4px 0 #6B4F12;
+  transition: all 0.12s;
+  letter-spacing: 0.06em;
+}
+.finish-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #6B4F12; }
+.finish-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.mindmap-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2vh 2vw 3vh;
+  overflow-y: auto;
+  gap: 3vh;
+}
+
+.root-node {
+  position: relative;
+  padding: 1.5vh 3vw;
+  background: linear-gradient(180deg, #F5D060 0%, #D4A84B 30%, #B8860B 70%, #7A5A10 100%);
+  border: 5px solid var(--stroke);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 #6B4F12, 0 8px 20px rgba(0,0,0,0.25);
+  text-align: center;
+  animation: rootBounce 2s ease-in-out infinite;
+}
+
+@keyframes rootBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.root-label {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 900;
+  color: #FFFEF9;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  letter-spacing: 0.08em;
+}
+
+.root-deco {
+  position: absolute;
+  top: -18px; left: 50%; transform: translateX(-50%);
+  font-size: clamp(1rem, 2vw, 1.6rem);
+  animation: decoSpin 4s linear infinite;
+}
+
+@keyframes decoSpin {
+  0% { transform: translateX(-50%) rotate(0deg); }
+  100% { transform: translateX(-50%) rotate(360deg); }
+}
+
+.connector-line {
+  width: 5px;
+  height: 3vh;
+  background: var(--stroke);
+  border-radius: 3px;
+  position: relative;
+}
+
+.connector-line::after {
+  content: '';
+  position: absolute;
+  bottom: -8px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 12px solid var(--stroke);
+}
+
+.horizontal-connector {
+  width: 85%;
+  max-width: 1400px;
+  height: 5px;
+  background: var(--stroke);
+  border-radius: 3px;
+  position: relative;
+  animation: lineGrow 0.8s ease-out;
+}
+
+@keyframes lineGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2vw;
+  width: 92%;
+  max-width: 1500px;
+}
+
+@media (max-width: 1200px) {
+  .branches-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .branches-grid { grid-template-columns: 1fr; }
+}
+
+.branch-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vh;
+}
+
+.branch-header {
+  padding: 1vh 2vw;
+  background: linear-gradient(180deg, #F0D8A0 0%, #D4B870 100%);
+  border: 4px solid var(--stroke);
+  border-radius: 14px;
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-weight: 900;
+  color: #3E1F00;
+  text-align: center;
+  box-shadow: 0 3px 0 #6B4F12;
+  width: 100%;
+  animation: fadeSlideIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.branch-header:nth-child(1) { animation-delay: 0.2s; }
+
+.branch-connector {
+  width: 4px;
+  height: 2vh;
+  background: var(--stroke);
+  border-radius: 2px;
+}
+
+.sub-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vh;
+  width: 100%;
+  align-items: center;
+}
+
+.sub-node-connector {
+  width: 4px;
+  height: 1vh;
+  background: var(--stroke);
+  border-radius: 2px;
+}
+
+.node-box {
+  width: 92%;
+  min-height: clamp(42px, 7vh, 58px);
+  padding: 0.6vh 1.2vw;
+  background: linear-gradient(180deg, #FFFEF9 0%, #FFF5E0 100%);
+  border: 3px dashed #D4A84B;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1vw;
+  transition: all 0.2s ease;
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  animation: fadeSlideIn 0.4s ease-out forwards;
+  opacity: 0;
+}
+.node-box:hover {
+  border-style: solid;
+  border-color: #B8860B;
+  box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25);
+  transform: translateY(-2px);
+}
+.node-box.filled { border-style: solid; }
+.node-box.correct {
+  border-color: var(--green);
+  background: linear-gradient(180deg, #F0FFF0 0%, #E8F5E9 100%);
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.3);
+}
+.node-box.wrong {
+  border-color: var(--red);
+  background: linear-gradient(180deg, #FFF5F5 0%, #FFEBEE 100%);
+  box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.3);
+}
+
+.node-label {
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+  font-weight: 700;
+  color: #5C3A18;
+  white-space: nowrap;
+}
+
+.node-answer {
+  font-size: clamp(0.7rem, 1.1vw, 0.9rem);
+  font-weight: 700;
+  color: #3E1F00;
+  background: #FFF8E7;
+  padding: 0.3vh 1vw;
+  border-radius: 8px;
+  border: 2px solid #D4A84B;
+  white-space: nowrap;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-status {
+  font-size: clamp(0.9rem, 1.5vw, 1.3rem);
+  flex-shrink: 0;
+}
+.node-status.correct-icon { color: var(--green); }
+.node-status.wrong-icon { color: var(--red); }
+
+.node-hint {
+  font-size: clamp(0.65rem, 1vw, 0.8rem);
+  color: #B8860B;
+  font-style: italic;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ MODAL ============ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  background: linear-gradient(180deg, #FFFEF9 0%, #FFF5E0 100%);
+  border: 5px solid var(--stroke);
+  border-radius: 22px;
+  padding: 3vh 3vw;
+  max-width: 650px;
+  width: 90%;
+  box-shadow: 0 10px 0 #4A2810, 0 15px 35px rgba(0,0,0,0.4);
+  animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8vh;
+}
+
+@keyframes modalPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-question {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-weight: 900;
+  color: #3E1F00;
+  text-align: center;
+  padding-bottom: 1vh;
+  border-bottom: 3px dashed #D4A84B;
+}
+
+.modal-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+
+.option-btn {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: clamp(0.9rem, 1.6vw, 1.2rem);
+  font-weight: 700;
+  padding: 1.2vh 2vw;
+  border: 4px solid var(--stroke);
+  border-radius: 14px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #FFF8E7 0%, #F5E0B0 100%);
+  color: #3E1F00;
+  box-shadow: 0 3px 0 #6B4F12;
+  transition: all 0.12s ease;
+  text-align: center;
+}
+.option-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #6B4F12; }
+.option-btn:hover {
+  background: linear-gradient(180deg, #F5E0B0 0%, #E0C888 100%);
+  transform: translateY(-1px);
+}
+.option-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.modal-feedback {
+  text-align: center;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 900;
+  padding: 1vh;
+  border-radius: 12px;
+  display: none;
+}
+.modal-feedback.show { display: block; animation: feedbackPop 0.4s ease; }
+.modal-feedback.correct-fb {
+  background: #E8F5E9;
+  color: #2E7D32;
+  border: 3px solid #4CAF50;
+}
+.modal-feedback.wrong-fb {
+  background: #FFEBEE;
+  color: #C62828;
+  border: 3px solid #E53935;
+}
+
+@keyframes feedbackPop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ============ RESULT SCREEN ============ */
+#result-screen {
+  align-items: center;
+  justify-content: flex-start;
+  background: radial-gradient(ellipse at 50% 25%, #FFF8E7 0%, #FFFEF9 60%, #F5EDE0 100%);
+  padding: 3vh 4vw;
+  gap: 2.5vh;
+  overflow-y: auto;
+}
+
+.result-title {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: #3E1F00;
+  text-align: center;
+}
+
+.score-ring-container {
+  position: relative;
+  width: clamp(160px, 25vw, 240px);
+  height: clamp(160px, 25vw, 240px);
+}
+
+.score-ring-bg {
+  fill: none;
+  stroke: #F5EDE0;
+  stroke-width: 12;
+}
+
+.score-ring-fg {
+  fill: none;
+  stroke: url(#scoreGrad);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.5s ease-out;
+}
+
+.score-text-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-number {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  color: #3E1F00;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: clamp(0.8rem, 1.3vw, 1rem);
+  font-weight: 700;
+  color: #8B7355;
+}
+
+.score-summary {
+  display: flex;
+  gap: 3vw;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  color: #5C3A18;
+}
+.summary-item { text-align: center; }
+.summary-val { font-size: 1.5em; font-weight: 900; }
+.summary-val.green { color: #2E7D32; }
+.summary-val.red { color: #C62828; }
+
+.wrong-section {
+  width: 90%;
+  max-width: 900px;
+}
+
+.wrong-title {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 900;
+  color: #C62828;
+  margin-bottom: 1.5vh;
+  text-align: center;
+}
+
+.wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+
+.wrong-card {
+  background: linear-gradient(180deg, #FFF5F5 0%, #FFEBEE 100%);
+  border: 3px solid #EF9A9A;
+  border-radius: 14px;
+  padding: 1.2vh 2vw;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1vw;
+  animation: fadeSlideIn 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+.wrong-card .q-label { font-weight: 900; color: #3E1F00; white-space: nowrap; }
+.wrong-card .a-correct { color: #2E7D32; font-weight: 700; }
+.wrong-card .a-user { color: #C62828; font-weight: 700; text-decoration: line-through; }
+.wrong-card .arrow { color: #8B7355; }
+
+.perfect-msg {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.3rem, 2.8vw, 2rem);
+  font-weight: 900;
+  color: #2E7D32;
+  text-align: center;
+  animation: bounceIn 0.6s ease;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.08); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.restart-btn {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 900;
+  padding: 1.5vh 5vw;
+  border: 5px solid var(--stroke);
+  border-radius: 18px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #F5D060 0%, #E0B840 30%, #C89820 60%, #A07010 100%);
+  color: #3E1F00;
+  box-shadow: 0 6px 0 #6B4F12, 0 8px 20px rgba(0,0,0,0.3);
+  transition: all 0.12s;
+  letter-spacing: 0.08em;
+}
+.restart-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #6B4F12; }
+
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 300;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+.shake {
+  animation: shakeAnim 0.4s ease;
+}
+@keyframes shakeAnim {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.correct-flash {
+  animation: flashGreen 0.6s ease;
+}
+@keyframes flashGreen {
+  0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+  50% { box-shadow: 0 0 0 12px rgba(76, 175, 80, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+.wrong-flash {
+  animation: flashRed 0.6s ease;
+}
+@keyframes flashRed {
+  0% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.7); }
+  50% { box-shadow: 0 0 0 12px rgba(229, 57, 53, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); }
+}
+
+/* ============ RESPONSIVE FINE TUNING ============ */
+@media (min-width: 1600px) {
+  .branches-grid { max-width: 1500px; }
+  .node-box { min-height: 62px; }
+}
+
+@media (max-width: 900px) {
+  .game-header { flex-direction: column; gap: 1vh; padding: 1vh 2vw; }
+  .timer-bar-outer { width: 70vw; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #FFF8E7; }
+::-webkit-scrollbar-thumb { background: #D4A84B; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== START SCREEN ==================== -->
+<div id="start-screen" class="screen active">
+  <div class="title-wrapper">
+    <div class="axe-container">
+      <svg class="axe-svg" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="axeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#A0A0A0"/>
+            <stop offset="40%" stop-color="#707070"/>
+            <stop offset="100%" stop-color="#3A3A3A"/>
+          </linearGradient>
+          <linearGradient id="axeEdge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C0C0C0"/>
+            <stop offset="50%" stop-color="#E8E8E8"/>
+            <stop offset="100%" stop-color="#909090"/>
+          </linearGradient>
+          <linearGradient id="handleGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5D3A1A"/>
+            <stop offset="30%" stop-color="#8B5E3C"/>
+            <stop offset="60%" stop-color="#6B3A1A"/>
+            <stop offset="100%" stop-color="#4A2810"/>
+          </linearGradient>
+          <filter id="axeShadow">
+            <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.5"/>
+          </filter>
+        </defs>
+        <rect x="53" y="60" width="14" height="90" rx="5" fill="url(#handleGrad)" stroke="#2E1505" stroke-width="2.5"/>
+        <rect x="53" y="80" width="14" height="8" rx="2" fill="#4A2810"/>
+        <rect x="53" y="105" width="14" height="8" rx="2" fill="#4A2810"/>
+        <rect x="53" y="130" width="14" height="8" rx="2" fill="#4A2810"/>
+        <path d="M10,15 Q60,-5 110,15 Q115,25 100,50 Q95,65 80,68 Q50,75 40,68 Q25,65 20,50 Q5,25 10,15Z" fill="url(#axeGrad)" stroke="#2E1505" stroke-width="2.5" filter="url(#axeShadow)"/>
+        <path d="M15,20 Q60,5 105,20" fill="none" stroke="url(#axeEdge)" stroke-width="3" opacity="0.7"/>
+        <path d="M25,45 Q60,30 95,45" fill="none" stroke="url(#axeEdge)" stroke-width="2" opacity="0.5"/>
+        <circle cx="50" cy="38" r="5" fill="#D4A84B" stroke="#4A2810" stroke-width="2"/>
+        <circle cx="70" cy="38" r="5" fill="#D4A84B" stroke="#4A2810" stroke-width="2"/>
+        <path d="M30,55 Q60,42 90,55" fill="none" stroke="#D4A84B" stroke-width="2.5" opacity="0.6"/>
+        <path d="M35,65 Q60,55 85,65" fill="none" stroke="#D4A84B" stroke-width="2" opacity="0.4"/>
+        <line x1="30" y1="55" x2="25" y2="52" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+        <line x1="90" y1="55" x2="95" y2="52" stroke="#D4A84B" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="title-bg">
+      <svg class="bone-deco-left" viewBox="0 0 40 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="20" cy="12" rx="14" ry="10" fill="#F5EDE0" stroke="#3E1F00" stroke-width="2.5"/>
+        <ellipse cx="20" cy="88" rx="14" ry="10" fill="#F5EDE0" stroke="#3E1F00" stroke-width="2.5"/>
+        <rect x="8" y="12" width="24" height="76" rx="4" fill="#F5EDE0" stroke="#3E1F00" stroke-width="2.5"/>
+        <ellipse cx="20" cy="12" rx="5" ry="3.5" fill="#E0C888"/>
+        <ellipse cx="20" cy="88" rx="5" ry="3.5" fill="#E0C888"/>
+        <line x1="10" y1="30" x2="30" y2="30" stroke="#D4A84B" stroke-width="1.5" opacity="0.5"/>
+        <line x1="10" y1="50" x2="30" y2="50" stroke="#D4A84B" stroke-width="1.5" opacity="0.5"/>
+        <line x1="10" y1="70" x2="30" y2="70" stroke="#D4A84B" stroke-width="1.5" opacity="0.5"/>
+      </svg>
+      <svg class="bone-deco-right" viewBox="0 0 40 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="20" cy="12" rx="14" ry="10" fill="#F5EDE0" stroke="#3E1F00" stroke-width="2.5"/>
+        <ellipse cx="20" cy="88" rx="14" ry="10" fill="#F5EDE0" stroke="#3E1F00" stroke-width="2.5"/>
+        <rect x="8" y="12" width="24" height="76" rx="4" fill="#F5EDE0" stroke="#3E1F00" stroke-width="2.5"/>
+        <ellipse cx="20" cy="12" rx="5" ry="3.5" fill="#E0C888"/>
+        <ellipse cx="20" cy="88" rx="5" ry="3.5" fill="#E0C888"/>
+        <line x1="10" y1="30" x2="30" y2="30" stroke="#D4A84B" stroke-width="1.5" opacity="0.5"/>
+        <line x1="10" y1="50" x2="30" y2="50" stroke="#D4A84B" stroke-width="1.5" opacity="0.5"/>
+        <line x1="10" y1="70" x2="30" y2="70" stroke="#D4A84B" stroke-width="1.5" opacity="0.5"/>
+      </svg>
+      <div class="particles">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+      </div>
+      <div class="title-text">第八课 北宋的政治</div>
+      <div class="title-sub">—— 思维导图填空挑战 ——</div>
+    </div>
+  </div>
+
+  <div class="timer-select">
+    <span class="timer-label">⏱ 倒计时：</span>
+    <button class="timer-btn" data-time="180" onclick="selectTimer(this, 180)">3 分钟</button>
+    <button class="timer-btn selected" data-time="300" onclick="selectTimer(this, 300)">5 分钟</button>
+  </div>
+
+  <button class="start-btn" onclick="startGame()">⚔️ 开始游戏 ⚔️</button>
+  <div class="hint-text">点击空白方框，选择正确答案填入思维导图</div>
+</div>
+
+<!-- ==================== GAME SCREEN ==================== -->
+<div id="game-screen" class="screen">
+  <div class="game-header">
+    <div class="game-title-mini">⚔️ 第八课 北宋的政治</div>
+    <div class="timer-display">
+      <div class="timer-bar-outer">
+        <div class="timer-bar-inner" id="timer-bar" style="width:100%"></div>
+      </div>
+      <div class="timer-text" id="timer-text">05:00</div>
+    </div>
+    <div class="progress-info" id="progress-info">已填：0 / 14</div>
+    <button class="finish-btn" onclick="finishGame()">🏁 完成提交</button>
+  </div>
+
+  <div class="mindmap-container" id="mindmap-container">
+  </div>
+</div>
+
+<!-- ==================== MODAL OVERLAY ==================== -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-card" id="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-question" id="modal-question"></div>
+    <div class="modal-options" id="modal-options"></div>
+    <div class="modal-feedback" id="modal-feedback"></div>
+  </div>
+</div>
+
+<!-- ==================== RESULT SCREEN ==================== -->
+<div id="result-screen" class="screen">
+  <div class="result-title" id="result-title">📊 游戏结束！</div>
+  <div class="score-ring-container" id="score-ring-container">
+    <svg viewBox="0 0 120 120" width="100%" height="100%">
+      <defs>
+        <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F5D060"/>
+          <stop offset="50%" stop-color="#D4A84B"/>
+          <stop offset="100%" stop-color="#B8860B"/>
+        </linearGradient>
+      </defs>
+      <circle class="score-ring-bg" cx="60" cy="60" r="52"/>
+      <circle class="score-ring-fg" id="score-ring-fg" cx="60" cy="60" r="52"
+        stroke-dasharray="326.73" stroke-dashoffset="326.73"
+        transform="rotate(-90 60 60)"/>
+    </svg>
+    <div class="score-text-center">
+      <div class="score-number" id="score-number">0</div>
+      <div class="score-label">分</div>
+    </div>
+  </div>
+  <div class="score-summary" id="score-summary"></div>
+  <div id="perfect-msg"></div>
+  <div class="wrong-section" id="wrong-section" style="display:none;">
+    <div class="wrong-title">❌ 错题回顾</div>
+    <div class="wrong-list" id="wrong-list"></div>
+  </div>
+  <button class="restart-btn" onclick="restartGame()">🔄 再来一次</button>
+  <div class="confetti-container" id="confetti-container"></div>
+</div>
+
+<script>
+// ==================== MIND MAP DATA ====================
+const mindMapData = {
+  id: 'root',
+  label: '北宋的政治',
+  children: [
+    {
+      id: 'b1', label: '北宋的建立',
+      children: [
+        { id: 'q1', label: '建立时间', answer: '960年', options: ['618年', '960年', '1127年', '907年', '1279年'] },
+        { id: 'q2', label: '建立者', answer: '赵匡胤（宋太祖）', options: ['李世民（唐太宗）', '赵匡胤（宋太祖）', '朱元璋（明太祖）', '刘邦（汉高祖）', '铁木真（成吉思汗）'] },
+        { id: 'q3', label: '建立方式', answer: '陈桥兵变', options: ['玄武门之变', '陈桥兵变', '靖难之役', '安史之乱', '黄巾起义'] },
+        { id: 'q4', label: '都城', answer: '开封（东京）', options: ['长安', '洛阳', '开封（东京）', '南京', '北京'] }
+      ]
+    },
+    {
+      id: 'b2', label: '加强中央集权',
+      children: [
+        { id: 'q5', label: '军事措施', answer: '杯酒释兵权', options: ['杯酒释兵权', '推恩令', '八旗制度', '府兵制', '军机处'] },
+        { id: 'q6', label: '治国方针', answer: '重文轻武', options: ['重农抑商', '重文轻武', '闭关锁国', '以武立国', '无为而治'] },
+        { id: 'q7', label: '行政措施', answer: '分化事权', options: ['三省六部', '分化事权', '郡县制', '分封制', '行省制'] },
+        { id: 'q8', label: '监察措施', answer: '设置通判', options: ['设置通判', '设立锦衣卫', '设立御史台', '设立刺史', '设立巡抚'] }
+      ]
+    },
+    {
+      id: 'b3', label: '科举制度发展',
+      children: [
+        { id: 'q9', label: '录取政策', answer: '扩大录取名额', options: ['扩大录取名额', '限制录取人数', '取消科举', '仅录取贵族', '恢复九品中正制'] },
+        { id: 'q10', label: '地位变化', answer: '提高进士地位', options: ['提高进士地位', '降低进士地位', '取消进士科', '仅保留明经科', '恢复察举制'] }
+      ]
+    },
+    {
+      id: 'b4', label: '王安石变法',
+      children: [
+        { id: 'q11', label: '经济措施一', answer: '青苗法', options: ['青苗法', '一条鞭法', '摊丁入亩', '均田制', '租庸调制'] },
+        { id: 'q12', label: '经济措施二', answer: '募役法', options: ['募役法', '徭役制', '兵役制', '劳役制', '差役法'] },
+        { id: 'q13', label: '经济措施三', answer: '方田均税法', options: ['方田均税法', '两税法', '租庸调制', '一条鞭法', '初税亩'] },
+        { id: 'q14', label: '军事措施', answer: '保甲法', options: ['保甲法', '府兵制', '募兵制', '卫所制', '八旗制'] }
+      ]
+    }
+  ]
+};
+
+// ==================== GAME STATE ====================
+const state = {
+  screen: 'start',
+  timerDuration: 300,
+  timeRemaining: 300,
+  timerInterval: null,
+  currentNodeId: null,
+  answers: {},
+  totalQuestions: 0,
+  questionMap: {}
+};
+
+function buildQuestionMap() {
+  state.totalQuestions = 0;
+  state.questionMap = {};
+  mindMapData.children.forEach(branch => {
+    branch.children.forEach(q => {
+      state.questionMap[q.id] = {
+        id: q.id,
+        label: q.label,
+        answer: q.answer,
+        options: [...q.options].sort(() => Math.random() - 0.5),
+        branchLabel: branch.label
+      };
+      state.totalQuestions++;
+    });
+  });
+}
+
+buildQuestionMap();
+
+// ==================== SCREEN SWITCHING ====================
+function switchScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(name + '-screen').classList.add('active');
+  state.screen = name;
+}
+
+// ==================== START SCREEN ====================
+function selectTimer(btn, seconds) {
+  document.querySelectorAll('.timer-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.timerDuration = seconds;
+}
+
+function startGame() {
+  buildQuestionMap();
+  state.timeRemaining = state.timerDuration;
+  state.answers = {};
+  state.currentNodeId = null;
+
+  switchScreen('game');
+  renderMindMap();
+  startTimer();
+  document.getElementById('progress-info').textContent = '已填：0 / ' + state.totalQuestions;
+}
+
+// ==================== TIMER ====================
+function startTimer() {
+  clearInterval(state.timerInterval);
+  updateTimerDisplay();
+  state.timerInterval = setInterval(() => {
+    state.timeRemaining--;
+    updateTimerDisplay();
+    if (state.timeRemaining <= 0) {
+      clearInterval(state.timerInterval);
+      finishGame();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(state.timeRemaining / 60);
+  const secs = state.timeRemaining % 60;
+  const text = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+  const timerText = document.getElementById('timer-text');
+  const timerBar = document.getElementById('timer-bar');
+  const pct = (state.timeRemaining / state.timerDuration) * 100;
+
+  timerText.textContent = text;
+  timerBar.style.width = pct + '%';
+
+  if (state.timeRemaining <= 60) {
+    timerText.classList.add('warning');
+    timerBar.classList.add('warning');
+  } else {
+    timerText.classList.remove('warning');
+    timerBar.classList.remove('warning');
+  }
+}
+
+// ==================== RENDER MIND MAP ====================
+function renderMindMap() {
+  const container = document.getElementById('mindmap-container');
+  let html = '';
+
+  html += '<div class="root-node"><div class="root-deco">⚡</div>';
+  html += '<div class="root-label">' + mindMapData.label + '</div></div>';
+  html += '<div class="connector-line"></div>';
+  html += '<div class="horizontal-connector"></div>';
+  html += '<div class="branches-grid">';
+
+  mindMapData.children.forEach((branch, bi) => {
+    html += '<div class="branch-col">';
+    html += '<div class="branch-header" style="animation-delay:' + (0.15 * (bi + 1)) + 's">' + branch.label + '</div>';
+    html += '<div class="branch-connector"></div>';
+    html += '<div class="sub-nodes">';
+
+    branch.children.forEach((q, qi) => {
+      const answer = state.answers[q.id];
+      const delay = (0.1 * (bi + 1)) + (0.08 * qi);
+      let boxClass = 'node-box';
+      let statusHtml = '';
+      let answerHtml = '';
+
+      if (answer !== undefined) {
+        boxClass += ' filled';
+        if (state.screen === 'result') {
+          if (answer === q.answer) {
+            boxClass += ' correct';
+            statusHtml = '<span class="node-status correct-icon">✔</span>';
+          } else {
+            boxClass += ' wrong';
+            statusHtml = '<span class="node-status wrong-icon">✘</span>';
+          }
+        }
+        answerHtml = '<span class="node-answer">' + answer + '</span>';
+      }
+
+      html += '<div class="sub-node-connector"></div>';
+      html += '<div class="' + boxClass + '" id="node-' + q.id + '" onclick="openModal(\'' + q.id + '\')" style="animation-delay:' + delay + 's">';
+      html += '<span class="node-label">' + q.label + '</span>';
+      if (!answer) {
+        html += '<span class="node-hint">点击选择</span>';
+      }
+      html += answerHtml + statusHtml;
+      html += '</div>';
+    });
+
+    html += '</div></div>';
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function updateProgress() {
+  const filled = Object.keys(state.answers).length;
+  document.getElementById('progress-info').textContent = '已填：' + filled + ' / ' + state.totalQuestions;
+}
+
+// ==================== MODAL ====================
+function openModal(nodeId) {
+  state.currentNodeId = nodeId;
+  const q = state.questionMap[nodeId];
+  if (!q) return;
+
+  document.getElementById('modal-question').textContent = '📝 ' + q.label + '：请选择正确答案';
+  document.getElementById('modal-feedback').className = 'modal-feedback';
+  document.getElementById('modal-feedback').textContent = '';
+
+  const optionsContainer = document.getElementById('modal-options');
+  let optHtml = '';
+  q.options.forEach(opt => {
+    optHtml += '<button class="option-btn" onclick="selectAnswer(\'' + opt.replace(/'/g, "\\'") + '\')">' + opt + '</button>';
+  });
+  optionsContainer.innerHTML = optHtml;
+
+  document.getElementById('modal-overlay').classList.add('active');
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modal-overlay')) return;
+  document.getElementById('modal-overlay').classList.remove('active');
+  state.currentNodeId = null;
+}
+
+function selectAnswer(answer) {
+  const nodeId = state.currentNodeId;
+  if (!nodeId) return;
+
+  state.answers[nodeId] = answer;
+
+  renderMindMap();
+  updateProgress();
+  closeModal();
+}
+
+// ==================== FINISH GAME ====================
+function finishGame() {
+  clearInterval(state.timerInterval);
+  closeModal();
+
+  let correct = 0;
+  let wrong = 0;
+  const wrongList = [];
+
+  Object.keys(state.questionMap).forEach(id => {
+    const q = state.questionMap[id];
+    const userAnswer = state.answers[id];
+    if (userAnswer === undefined) {
+      wrong++;
+      wrongList.push({
+        id: id,
+        label: q.label,
+        correctAnswer: q.answer,
+        userAnswer: '（未作答）'
+      });
+    } else if (userAnswer === q.answer) {
+      correct++;
+    } else {
+      wrong++;
+      wrongList.push({
+        id: id,
+        label: q.label,
+        correctAnswer: q.answer,
+        userAnswer: userAnswer
+      });
+    }
+  });
+
+  const score = Math.round((correct / state.totalQuestions) * 100);
+
+  switchScreen('result');
+  renderResult(score, correct, wrong, wrongList);
+}
+
+function renderResult(score, correct, wrong, wrongList) {
+  document.getElementById('score-number').textContent = score;
+
+  const ring = document.getElementById('score-ring-fg');
+  const circumference = 326.73;
+  const offset = circumference - (score / 100) * circumference;
+  setTimeout(() => { ring.style.strokeDashoffset = offset; }, 200);
+
+  document.getElementById('score-summary').innerHTML =
+    '<div class="summary-item">✅ 正确<br><span class="summary-val green">' + correct + '</span></div>' +
+    '<div class="summary-item">❌ 错误<br><span class="summary-val red">' + wrong + '</span></div>' +
+    '<div class="summary-item">📋 总题<br><span class="summary-val">' + state.totalQuestions + '</span></div>';
+
+  const perfectMsg = document.getElementById('perfect-msg');
+  if (score === 100) {
+    perfectMsg.innerHTML = '<div class="perfect-msg">🏆 满分通关！太厉害了！🏆</div>';
+    spawnConfetti();
+  } else if (score >= 80) {
+    perfectMsg.innerHTML = '<div class="perfect-msg" style="color:#D4A84B">👍 表现不错！继续加油！</div>';
+  } else {
+    perfectMsg.innerHTML = '<div class="perfect-msg" style="color:#8B7355">📚 还要多多复习哦！</div>';
+  }
+
+  const wrongSection = document.getElementById('wrong-section');
+  const wrongListEl = document.getElementById('wrong-list');
+
+  if (wrongList.length > 0) {
+    wrongSection.style.display = 'block';
+    let html = '';
+    wrongList.forEach((w, i) => {
+      html += '<div class="wrong-card" style="animation-delay:' + (i * 0.08) + 's">';
+      html += '<span class="q-label">' + w.label + '</span>';
+      html += '<span class="arrow">→</span>';
+      html += '<span class="a-correct">正确答案：' + w.correctAnswer + '</span>';
+      html += '<span class="arrow">|</span>';
+      html += '<span class="a-user">你的答案：' + w.userAnswer + '</span>';
+      html += '</div>';
+    });
+    wrongListEl.innerHTML = html;
+  } else {
+    wrongSection.style.display = 'none';
+  }
+
+  if (score >= 90) spawnConfetti();
+}
+
+// ==================== CONFETTI ====================
+function spawnConfetti() {
+  const container = document.getElementById('confetti-container');
+  const colors = ['#F5D060', '#D4A84B', '#E53935', '#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#00BCD4'];
+  for (let i = 0; i < 80; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.top = -(Math.random() * 30) + 'px';
+    confetti.style.width = (6 + Math.random() * 10) + 'px';
+    confetti.style.height = (6 + Math.random() * 10) + 'px';
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+    confetti.style.animationDelay = Math.random() * 1.5 + 's';
+    container.appendChild(confetti);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 5000);
+}
+
+// ==================== RESTART ====================
+function restartGame() {
+  clearInterval(state.timerInterval);
+  state.answers = {};
+  state.timeRemaining = state.timerDuration;
+  document.getElementById('confetti-container').innerHTML = '';
+  document.getElementById('timer-text').classList.remove('warning');
+  document.getElementById('timer-bar').classList.remove('warning');
+  document.getElementById('timer-bar').style.width = '100%';
+
+  switchScreen('start');
+}
+
+// ==================== KEYBOARD SHORTCUT ====================
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && state.screen === 'game') {
+    closeModal();
+  }
+});
+</script>
+</body>
+</html>
